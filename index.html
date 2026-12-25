@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفكار للتطوير العقاري | امتلك عقارك اليوم واستثمر في مستقبلك</title>
+    <meta name="description" content="شركة أفكار العقارية في الخرطوم - متخصصة في بيع الشقق السكنية، قطع الأراضي، والمخططات السكنية مع توفير خيارات التمليك بالأقساط. تواصل معنا الآن عبر واتساب.">
+    <meta name="keywords" content="أفكار العقارية, Afkar Real Estate, عقارات الخرطوم, شقق سكنية السودان, قطع أراضي الخرطوم, مخططات سكنية, تمليك بالأقساط, استثمار عقاري السودان">
+    <meta name="author" content="أفكار للتطوير العقاري">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="أفكار للتطوير العقاري | امتلك عقارك اليوم واستثمر في مستقبلك">
+    <meta property="og:description" content="اكتشف خيارات الشقق السكنية وقطع الأراضي والمخططات السكنية في الخرطوم مع أفكار العقارية.">
+    <meta property="og:image" content="Modern-bg.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="afkar-logo.webp">
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        afkar: {
+                            royal: '#0750AD',
+                            deep: '#064B78',
+                            sky: '#65C8E0',
+                            teal: '#0796A5',
+                            bg: '#F5F9FC',
+                            text: '#172B3A',
+                            muted: '#64748B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <style>
+        /* =========================================
+           1. Variables & Theme
+           ========================================= */
+        :root {
+            --royal-blue: #0750AD;
+            --deep-blue: #064B78;
+            --sky-blue: #65C8E0;
+            --teal: #0796A5;
+            --bg-light: #F5F9FC;
+            --text-dark: #172B3A;
+            --text-muted: #64748B;
+            --white: #FFFFFF;
+        }
+
+        /* =========================================
+           2. Global Styles
+           ========================================= */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Focus States for Accessibility */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--sky-blue);
+            outline-offset: 2px;
+        }
+
+        /* =========================================
+           3. Header & Navigation
+           ========================================= */
+        .site-header {
+            background-color: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .site-header.scrolled {
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 20px -2px rgba(6, 75, 120, 0.08);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--royal-blue);
+            transition: width 0.25s ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* =========================================
+           4. Hero Section
+           ========================================= */
+        .hero-section {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(6, 75, 120, 0.88) 0%, rgba(7, 80, 173, 0.72) 55%, rgba(6, 75, 120, 0.55) 100%);
+            z-index: 1;
+        }
+
+        /* =========================================
+           5. About Section
+           ========================================= */
+        .about-img-wrapper {
+            position: relative;
+        }
+
+        .about-img-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            width: 120px;
+            height: 120px;
+            background-color: var(--sky-blue);
+            opacity: 0.25;
+            border-radius: 1rem;
+            z-index: 0;
+        }
+
+        /* =========================================
+           6. Services Section
+           ========================================= */
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(6, 75, 120, 0.12);
+            border-color: rgba(7, 80, 173, 0.25);
+        }
+
+        .service-card:hover .service-img {
+            transform: scale(1.05);
+        }
+
+        .service-img {
+            transition: transform 0.5s ease;
+        }
+
+        /* =========================================
+           7. Why Choose Afkar Section
+           ========================================= */
+        .why-section {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #053A5E 50%, var(--royal-blue) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .why-item:hover {
+            background: rgba(255, 255, 255, 0.11);
+            transform: translateY(-4px);
+        }
+
+        /* =========================================
+           8. Investment Awareness Section
+           ========================================= */
+        .choice-btn {
+            transition: all 0.25s ease;
+            border: 2px solid #E2E8F0;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--sky-blue);
+            background-color: #F0F9FF;
+        }
+
+        .choice-btn.selected {
+            border-color: var(--royal-blue);
+            background-color: rgba(7, 80, 173, 0.06);
+            color: var(--royal-blue);
+            box-shadow: 0 4px 12px rgba(7, 80, 173, 0.12);
+        }
+
+        /* =========================================
+           9. Contact Section
+           ========================================= */
+        .contact-info-card {
+            background: var(--white);
+            border: 1px solid #E2E8F0;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .contact-info-card:hover {
+            border-color: var(--sky-blue);
+            box-shadow: 0 10px 25px -8px rgba(6, 75, 120, 0.08);
+        }
+
+        /* =========================================
+           10. Footer
+           ========================================= */
+        .site-footer {
+            background-color: #052D49;
+        }
+
+        /* =========================================
+           11. Animations & Scroll Reveal
+           ========================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Floating Buttons */
+        .floating-wa {
+            box-shadow: 0 8px 25px rgba(7, 150, 165, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 30px rgba(7, 150, 165, 0.55);
+        }
+
+        .back-to-top {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-cairo text-afkar-text bg-afkar-bg antialiased">
+
+    <!-- =================================================================
+         HEADER / NAVBAR (خارج عداد الأقسام)
+         ================================================================= -->
+    <header id="siteHeader" class="site-header fixed top-0 right-0 left-0 z-50 border-b border-slate-100/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- الشعار (باليمين في واجهة RTL) -->
+                <a href="#hero" class="flex items-center gap-3 shrink-0" aria-label="أفكار للتطوير العقاري - الرئيسية">
+                    <img 
+                        src="afkar-logo.webp" 
+                        alt="شعار أفكار العقارية" 
+                        class="h-12 sm:h-14 w-auto object-contain"
+                        width="140" 
+                        height="56"
+                        onerror="this.onerror=null; this.src='https://placehold.co/140x56/0750AD/FFFFFF?text=AFKAR';"
+                    >
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-7" aria-label="التنقل الرئيسي">
+                    <a href="#hero" class="nav-link text-sm font-semibold text-afkar-text hover:text-afkar-royal">الرئيسية</a>
+                    <a href="#about" class="nav-link text-sm font-semibold text-afkar-text hover:text-afkar-royal">من نحن</a>
+                    <a href="#services" class="nav-link text-sm font-semibold text-afkar-text hover:text-afkar-royal">خدماتنا</a>
+                    <a href="#why-afkar" class="nav-link text-sm font-semibold text-afkar-text hover:text-afkar-royal">لماذا أفكار؟</a>
+                    <a href="#investment" class="nav-link text-sm font-semibold text-afkar-text hover:text-afkar-royal">الاستثمار العقاري</a>
+                    <a href="#contact" class="nav-link text-sm font-semibold text-afkar-text hover:text-afkar-royal">تواصل معنا</a>
+                </nav>
+
+                <!-- زر CTA وزر القائمة الجانبية -->
+                <div class="flex items-center gap-3">
+                    <a 
+                        href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%84%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%8C%20%D9%88%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%85%D9%84%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-2 bg-afkar-royal hover:bg-afkar-deep text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors shadow-sm"
+                    >
+                        <span>استفسر الآن</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- زر القائمة الجانبية (باليسار للهواتف) -->
+                    <button 
+                        id="mobileMenuBtn" 
+                        type="button" 
+                        class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-afkar-deep hover:bg-slate-100 transition-colors"
+                        aria-label="فتح القائمة الجانبية"
+                        aria-expanded="false"
+                        aria-controls="mobileDrawer"
+                    >
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- طبقة تعتيم خلف القائمة الجانبية -->
+    <div id="drawerOverlay" class="drawer-overlay fixed inset-0 bg-slate-900/50 z-50 lg:hidden" aria-hidden="true"></div>
+
+    <!-- القائمة الجانبية للهواتف -->
+    <aside id="mobileDrawer" class="mobile-drawer fixed top-0 left-0 bottom-0 w-72 max-w-[85vw] bg-white z-50 shadow-2xl flex flex-col lg:hidden" aria-label="قائمة الهاتف الجانبية">
+        <div class="flex items-center justify-between p-5 border-b border-slate-100">
+            <img 
+                src="afkar-logo.webp" 
+                alt="شعار أفكار العقارية" 
+                class="h-10 w-auto object-contain"
+                width="100"
+                height="40"
+            >
+            <button 
+                id="closeDrawerBtn" 
+                type="button" 
+                class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-afkar-deep transition-colors"
+                aria-label="إغلاق القائمة"
+            >
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 px-4 space-y-1">
+            <a href="#hero" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-afkar-text hover:bg-afkar-bg hover:text-afkar-royal transition-colors">
+                <span>الرئيسية</span>
+                <i data-lucide="home" class="w-4 h-4 text-afkar-teal"></i>
+            </a>
+            <a href="#about" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-afkar-text hover:bg-afkar-bg hover:text-afkar-royal transition-colors">
+                <span>من نحن</span>
+                <i data-lucide="info" class="w-4 h-4 text-afkar-teal"></i>
+            </a>
+            <a href="#services" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-afkar-text hover:bg-afkar-bg hover:text-afkar-royal transition-colors">
+                <span>خدماتنا</span>
+                <i data-lucide="building-2" class="w-4 h-4 text-afkar-teal"></i>
+            </a>
+            <a href="#why-afkar" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-afkar-text hover:bg-afkar-bg hover:text-afkar-royal transition-colors">
+                <span>لماذا أفكار؟</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-afkar-teal"></i>
+            </a>
+            <a href="#investment" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-afkar-text hover:bg-afkar-bg hover:text-afkar-royal transition-colors">
+                <span>الاستثمار العقاري</span>
+                <i data-lucide="trending-up" class="w-4 h-4 text-afkar-teal"></i>
+            </a>
+            <a href="#contact" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold text-afkar-text hover:bg-afkar-bg hover:text-afkar-royal transition-colors">
+                <span>تواصل معنا</span>
+                <i data-lucide="phone-call" class="w-4 h-4 text-afkar-teal"></i>
+            </a>
+        </nav>
+
+        <div class="p-5 border-t border-slate-100">
+            <a 
+                href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%84%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%8C%20%D9%88%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%85%D9%84%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-afkar-royal hover:bg-afkar-deep text-white font-semibold py-3 rounded-xl transition-colors"
+            >
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>تواصل عبر واتساب</span>
+            </a>
+        </div>
+    </aside>
+
+    <main>
+        <!-- =================================================================
+             SECTION 01: HERO — الواجهة الرئيسية
+             ================================================================= -->
+        <section id="hero" class="hero-section pt-20">
+            <!-- صورة خلفية الهيرو -->
+            <img 
+                src="Modern-bg.webp" 
+                alt="مباني سكنية حديثة تمثل رؤية أفكار العقارية" 
+                class="hero-bg-img"
+                width="1920"
+                height="1080"
+                fetchpriority="high"
+            >
+            <!-- طبقة التدرج اللوني الأزرق -->
+            <div class="hero-overlay"></div>
+
+            <!-- محتوى الهيرو -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 w-full">
+                <div class="max-w-3xl text-right">
+                    
+                    <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-afkar-sky"></span>
+                        الخرطوم — شارع الستين
+                    </span>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.25] mb-6">
+                        امتلك عقارك اليوم...<br>
+                        <span class="text-afkar-sky">واستثمر في مستقبلك.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg lg:text-xl text-slate-100 leading-relaxed mb-10 max-w-2xl">
+                        مع أفكار للتطوير العقاري، خطوتك نحو امتلاك شقة سكنية أو قطعة أرض تبدأ من هنا. اكتشف خيارات التمليك المناسبة لأهدافك، وتواصل معانا عشان نساعدك تعرف التفاصيل.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a 
+                            href="#services" 
+                            class="inline-flex items-center justify-center gap-2 bg-white text-afkar-deep hover:bg-afkar-sky hover:text-afkar-deep font-bold text-base px-8 py-4 rounded-xl shadow-lg transition-all"
+                        >
+                            <span>استكشف خيارات التمليك</span>
+                            <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                        </a>
+                        <a 
+                            href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%84%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%8C%20%D9%88%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%85%D9%84%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 bg-afkar-teal hover:bg-[#06808d] text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg border border-white/15 transition-all"
+                        >
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>تحدث معنا عبر واتساب</span>
+                        </a>
+                    </div>
+
+                    <p class="mt-8 text-xs sm:text-sm font-medium text-sky-100/90 flex items-center justify-center gap-2 text-center w-full">
+                        <i data-lucide="compass" class="w-4 h-4 text-afkar-sky"></i>
+                        <span>أفكار للتطوير العقاري | نحو مستقبل أفضل</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 02: ABOUT — من نحن
+             ================================================================= -->
+        <section id="about" class="py-20 sm:py-28 bg-afkar-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- النص التعريفي -->
+                    <div class="lg:col-span-6 reveal">
+                        <span class="inline-block text-afkar-teal font-bold text-sm mb-3 tracking-wide">من نحن</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-afkar-deep leading-tight mb-6">
+                            أفكار... رؤيتك لعالم عقاري أفضل.
+                        </h2>
+                        
+                        <div class="space-y-4 text-afkar-muted text-base sm:text-lg leading-relaxed">
+                            <p class="text-afkar-text font-medium">
+                                أفكار للتطوير العقاري شركة عقارية متخصصة في بيع الشقق السكنية وقطع الأراضي والمخططات السكنية.
+                            </p>
+                            <p>
+                                نؤمن إن امتلاك العقار ما مجرد عملية شراء، بل خطوة مهمة نحو الاستقرار وبناء المستقبل.
+                            </p>
+                            <p>
+                                عشان كدا بنهتم إنك تتعرف على خياراتك، وتفهم التفاصيل، وتلقى المعلومة البتساعدك تاخد قرارك بثقة. نحن هنا عشان نكون أقرب ليك في رحلة التمليك والاستثمار العقاري.
+                            </p>
+                        </div>
+
+                        <!-- القيم الأساسية الثلاث -->
+                        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-11 h-11 rounded-xl bg-afkar-royal/10 text-afkar-royal flex items-center justify-center mb-3">
+                                    <i data-lucide="eye" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="font-bold text-afkar-deep text-base mb-1">الوضوح والشفافية</h3>
+                                <p class="text-xs text-afkar-muted leading-relaxed">كل التفاصيل واضحة قدّامك من البداية.</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-11 h-11 rounded-xl bg-afkar-teal/10 text-afkar-teal flex items-center justify-center mb-3">
+                                    <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="font-bold text-afkar-deep text-base mb-1">خيارات تمليك متنوعة</h3>
+                                <p class="text-xs text-afkar-muted leading-relaxed">شقق وأراضٍ ومخططات تناسب هدفك.</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-11 h-11 rounded-xl bg-afkar-sky/20 text-afkar-deep flex items-center justify-center mb-3">
+                                    <i data-lucide="messages-square" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="font-bold text-afkar-deep text-base mb-1">التواصل المباشر</h3>
+                                <p class="text-xs text-afkar-muted leading-relaxed">فريقنا قريب منك للإجابة على أسئلتك.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الصورة المعمارية -->
+                    <div class="lg:col-span-6 reveal">
+                        <div class="about-img-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" 
+                                alt="مبنى سكني عصري بتصميم معماري أنيق" 
+                                class="relative z-10 w-full h-[380px] sm:h-[460px] object-cover rounded-3xl shadow-xl border border-white"
+                                loading="lazy"
+                                width="1000"
+                                height="460"
+                            >
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 03: SERVICES — ماذا نقدم؟
+             ================================================================= -->
+        <section id="services" class="py-20 sm:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- ترويسة القسم -->
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="inline-block text-afkar-teal font-bold text-sm mb-3">خدماتنا العقارية</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-afkar-deep mb-4">
+                        شنو العقار البتبحث عنه؟
+                    </h2>
+                    <p class="text-afkar-muted text-base sm:text-lg leading-relaxed">
+                        سواء هدفك تمتلك بيت تستقر فيه، أو أرض تحتفظ بقيمتها للمستقبل، عندنا خيارات عقارية ممكن تناسب احتياجك.
+                    </p>
+                </div>
+
+                <!-- بطاقات الخدمات الثلاث -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- بطاقة 1: الشقق السكنية -->
+                    <article class="service-card bg-afkar-bg rounded-3xl overflow-hidden border border-slate-100 flex flex-col reveal">
+                        <div class="relative h-56 overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" 
+                                alt="شقق سكنية حديثة" 
+                                class="service-img w-full h-full object-cover"
+                                loading="lazy"
+                                width="800"
+                                height="533"
+                            >
+                            <div class="absolute top-4 right-4 w-11 h-11 rounded-xl bg-white/95 text-afkar-royal flex items-center justify-center shadow-md">
+                                <i data-lucide="building-2" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                            <h3 class="text-xl font-bold text-afkar-deep mb-3">الشقق السكنية</h3>
+                            <p class="text-afkar-muted text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                                امتلاك شقتك خطوة نحو الاستقرار وتكوين بيتك الخاص. تعرّف على الخيارات المتاحة وتفاصيل التمليك.
+                            </p>
+                            <a 
+                                href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D9%82%D9%82%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%88%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%85%D9%84%D9%8A%D9%83." 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-afkar-royal hover:bg-afkar-deep text-white font-semibold py-3.5 rounded-xl transition-colors"
+                            >
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>استفسر عبر واتساب</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- بطاقة 2: قطع الأراضي -->
+                    <article class="service-card bg-afkar-bg rounded-3xl overflow-hidden border border-slate-100 flex flex-col reveal">
+                        <div class="relative h-56 overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" 
+                                alt="قطع أراضي جاهزة للبناء والاستثمار" 
+                                class="service-img w-full h-full object-cover"
+                                loading="lazy"
+                                width="800"
+                                height="533"
+                            >
+                            <div class="absolute top-4 right-4 w-11 h-11 rounded-xl bg-white/95 text-afkar-teal flex items-center justify-center shadow-md">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                            <h3 class="text-xl font-bold text-afkar-deep mb-3">قطع الأراضي</h3>
+                            <p class="text-afkar-muted text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                                امتلاك الأرض ممكن يكون خطوة مهمة لبناء منزلك أو الاحتفاظ بأصل عقاري للمستقبل.
+                            </p>
+                            <a 
+                                href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84." 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-afkar-royal hover:bg-afkar-deep text-white font-semibold py-3.5 rounded-xl transition-colors"
+                            >
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>استفسر عبر واتساب</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- بطاقة 3: المخططات السكنية -->
+                    <article class="service-card bg-afkar-bg rounded-3xl overflow-hidden border border-slate-100 flex flex-col reveal">
+                        <div class="relative h-56 overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" 
+                                alt="مخططات سكنية وهندسية" 
+                                class="service-img w-full h-full object-cover"
+                                loading="lazy"
+                                width="800"
+                                height="533"
+                            >
+                            <div class="absolute top-4 right-4 w-11 h-11 rounded-xl bg-white/95 text-afkar-deep flex items-center justify-center shadow-md">
+                                <i data-lucide="map" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                            <h3 class="text-xl font-bold text-afkar-deep mb-3">المخططات السكنية</h3>
+                            <p class="text-afkar-muted text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                                اكتشف خيارات الأراضي والمخططات السكنية، واسأل عن المواقع والتفاصيل المتاحة.
+                            </p>
+                            <a 
+                                href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%88%D9%85%D9%88%D8%A7%D9%82%D8%B9%D9%87%D8%A7." 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-afkar-royal hover:bg-afkar-deep text-white font-semibold py-3.5 rounded-xl transition-colors"
+                            >
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>استفسر عبر واتساب</span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 04: WHY CHOOSE AFKAR — لماذا أفكار؟
+             ================================================================= -->
+        <section id="why-afkar" class="why-section py-20 sm:py-28 text-white">
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="inline-block text-afkar-sky font-bold text-sm mb-3">لماذا أفكار؟</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+                        قرارك العقاري محتاج معلومة واضحة.
+                    </h2>
+                    <p class="text-sky-100/90 text-base sm:text-lg leading-relaxed">
+                        شراء العقار قرار مهم، ومن حقك تعرف كل التفاصيل قبل ما تبدأ.
+                    </p>
+                </div>
+
+                <!-- النقاط الأربع -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                    
+                    <div class="why-item p-6 rounded-2xl reveal">
+                        <div class="w-12 h-12 rounded-xl bg-afkar-sky/20 text-afkar-sky flex items-center justify-center mb-5">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">خيارات متعددة</h3>
+                        <p class="text-sky-100/80 text-sm leading-relaxed">
+                            شقق سكنية وأراضٍ ومخططات تناسب احتياجات وأهداف مختلفة.
+                        </p>
+                    </div>
+
+                    <div class="why-item p-6 rounded-2xl reveal">
+                        <div class="w-12 h-12 rounded-xl bg-afkar-sky/20 text-afkar-sky flex items-center justify-center mb-5">
+                            <i data-lucide="calendar-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">إمكانية التمليك بالأقساط</h3>
+                        <p class="text-sky-100/80 text-sm leading-relaxed">
+                            اسأل عن خيارات السداد المتاحة واختَر ما يناسب إمكانياتك.
+                        </p>
+                    </div>
+
+                    <div class="why-item p-6 rounded-2xl reveal">
+                        <div class="w-12 h-12 rounded-xl bg-afkar-sky/20 text-afkar-sky flex items-center justify-center mb-5">
+                            <i data-lucide="headphones" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">تواصل مباشر</h3>
+                        <p class="text-sky-100/80 text-sm leading-relaxed">
+                            ناقش استفساراتك مع فريق الشركة واعرف تفاصيل العقارات المتاحة.
+                        </p>
+                    </div>
+
+                    <div class="why-item p-6 rounded-2xl reveal">
+                        <div class="w-12 h-12 rounded-xl bg-afkar-sky/20 text-afkar-sky flex items-center justify-center mb-5">
+                            <i data-lucide="building" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">موقع واضح ومقر معروف</h3>
+                        <p class="text-sky-100/80 text-sm leading-relaxed">
+                            يمكنك التواصل معانا عبر الهاتف أو زيارتنا في مقر الشركة بالخرطوم.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- العبارة الرئيسية البارزة -->
+                <div class="max-w-3xl mx-auto text-center bg-white/10 border border-white/20 rounded-2xl px-6 py-6 sm:py-7 backdrop-blur-sm reveal">
+                    <p class="text-lg sm:text-xl font-bold text-white flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <i data-lucide="lightbulb" class="w-6 h-6 text-afkar-sky shrink-0"></i>
+                        <span>ما تستعجل في قرارك... اسأل، افهم التفاصيل، وبعدها اختار.</span>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 05: INVESTMENT AWARENESS — فكّر في مستقبلك
+             ================================================================= -->
+        <section id="investment" class="py-20 sm:py-28 bg-afkar-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- النص والدوافع الثلاثة -->
+                    <div class="lg:col-span-7 reveal">
+                        <span class="inline-block text-afkar-teal font-bold text-sm mb-3">فكّر في مستقبلك</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-afkar-deep leading-tight mb-6">
+                            العقار... أكتر من مجرد مكان تسكن فيه.
+                        </h2>
+                        
+                        <div class="space-y-4 text-afkar-muted text-base sm:text-lg leading-relaxed mb-10">
+                            <p class="text-afkar-text font-semibold">
+                                هل فكرت قبل كدا إن جزء من دخلك ممكن يتحول لأصل تمتلكه؟
+                            </p>
+                            <p>
+                                في ناس بتشتري العقار عشان تسكن، وناس بتشتري الأرض عشان تحتفظ بيها للمستقبل، وناس بتشوف فيها فرصة لتنويع استثماراتها.
+                            </p>
+                            <p>
+                                ما في هدف واحد مناسب للجميع، لكن المهم تعرف إنت بتشتري ليه، وتختار بناءً على معلومات واضحة ودراسة جيدة.
+                            </p>
+                        </div>
+
+                        <!-- الدوافع الثلاثة -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-10 h-10 rounded-lg bg-afkar-royal/10 text-afkar-royal flex items-center justify-center mb-3">
+                                    <i data-lucide="home" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-bold text-afkar-deep text-base mb-1.5">السكن والاستقرار</h3>
+                                <p class="text-xs sm:text-sm text-afkar-muted leading-relaxed">بيتك الخاص ومساحتك الآمنة.</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-10 h-10 rounded-lg bg-afkar-teal/10 text-afkar-teal flex items-center justify-center mb-3">
+                                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-bold text-afkar-deep text-base mb-1.5">بناء الأصول</h3>
+                                <p class="text-xs sm:text-sm text-afkar-muted leading-relaxed">امتلاك أصل عقاري ضمن ممتلكاتك.</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-10 h-10 rounded-lg bg-afkar-sky/25 text-afkar-deep flex items-center justify-center mb-3">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-bold text-afkar-deep text-base mb-1.5">التخطيط للمستقبل</h3>
+                                <p class="text-xs sm:text-sm text-afkar-muted leading-relaxed">الاحتفاظ بأرض أو عقار لأهداف مستقبلية.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الصندوق التفاعلي -->
+                    <div class="lg:col-span-5 reveal">
+                        <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg border border-slate-100">
+                            <div class="inline-flex items-center gap-2 bg-afkar-royal/10 text-afkar-royal text-xs font-bold px-3.5 py-1.5 rounded-full mb-5">
+                                <i data-lucide="help-circle" class="w-4 h-4"></i>
+                                <span>سؤال سريع</span>
+                            </div>
+
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-afkar-deep mb-6 leading-snug">
+                                إنت لو قررت تمتلك عقار، حتختار شنو؟
+                            </h3>
+
+                            <div class="space-y-3" id="investmentChoices" role="radiogroup" aria-label="اختر نوع العقار">
+                                <button type="button" class="choice-btn w-full flex items-center justify-between p-4 rounded-2xl text-right font-bold text-afkar-text" data-choice="شقة سكنية">
+                                    <span class="flex items-center gap-3">
+                                        <i data-lucide="building-2" class="w-5 h-5 text-afkar-royal"></i>
+                                        <span>شقة سكنية</span>
+                                    </span>
+                                    <span class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center indicator"></span>
+                                </button>
+
+                                <button type="button" class="choice-btn w-full flex items-center justify-between p-4 rounded-2xl text-right font-bold text-afkar-text" data-choice="قطعة أرض">
+                                    <span class="flex items-center gap-3">
+                                        <i data-lucide="map-pin" class="w-5 h-5 text-afkar-teal"></i>
+                                        <span>قطعة أرض</span>
+                                    </span>
+                                    <span class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center indicator"></span>
+                                </button>
+
+                                <button type="button" class="choice-btn w-full flex items-center justify-between p-4 rounded-2xl text-right font-bold text-afkar-text" data-choice="لسه بفكر وببحث عن المعلومات">
+                                    <span class="flex items-center gap-3">
+                                        <i data-lucide="search" class="w-5 h-5 text-afkar-deep"></i>
+                                        <span>لسه بفكر وببحث عن المعلومات</span>
+                                    </span>
+                                    <span class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center indicator"></span>
+                                </button>
+                            </div>
+
+                            <!-- الزر الذي يظهر بعد اختيار المستخدم -->
+                            <div id="choiceActionWrapper" class="mt-6 hidden">
+                                <a 
+                                    id="choiceWhatsappBtn"
+                                    href="#" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-afkar-teal hover:bg-[#06808d] text-white font-bold py-4 rounded-2xl shadow-md transition-all"
+                                >
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <span>خلينا نتكلم عن اختيارك</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 06: CONTACT — خلينا نتواصل
+             ================================================================= -->
+        <section id="contact" class="py-20 sm:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="bg-afkar-bg rounded-3xl p-8 sm:p-12 lg:p-16 border border-slate-100">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        
+                        <!-- النص وزر واتساب الرئيسي -->
+                        <div class="lg:col-span-6 reveal">
+                            <span class="inline-block text-afkar-teal font-bold text-sm mb-3">خلينا نتواصل</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-afkar-deep leading-tight mb-4">
+                                خطوتك الجاية ممكن تبدأ برسالة!
+                            </h2>
+                            <p class="text-afkar-muted text-base sm:text-lg leading-relaxed mb-8">
+                                عندك سؤال عن الشقق أو الأراضي أو خيارات التمليك بالأقساط؟ تواصل معانا، وخلينا نناقش معاك التفاصيل ونساعدك تتعرف على الخيارات المتاحة.
+                            </p>
+
+                            <a 
+                                href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%84%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%8C%20%D9%88%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%85%D9%84%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-3 bg-afkar-royal hover:bg-afkar-deep text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg transition-all w-full sm:w-auto"
+                            >
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                                <span>تواصل معنا عبر واتساب</span>
+                            </a>
+                        </div>
+
+                        <!-- بطاقات معلومات التواصل -->
+                        <div class="lg:col-span-6 space-y-4 reveal">
+                            
+                            <!-- المقر الرئيسي -->
+                            <div class="contact-info-card p-5 rounded-2xl flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-afkar-royal/10 text-afkar-royal flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-afkar-deep text-base mb-1">المقر الرئيسي</h3>
+                                    <p class="text-afkar-muted text-sm leading-relaxed">
+                                        الخرطوم - شارع الستين - غرب طرمبة النيل - عمارة صيدلية العنبر.
+                                    </p>
+                                </div>
+                            </div>
+
+                          
+                            <!-- صفحة فيسبوك -->
+                            <a 
+                                href="https://www.facebook.com/share/1FDFtdWZtC/" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="contact-info-card p-5 rounded-2xl flex items-center justify-between gap-4 hover:border-afkar-royal transition-colors group"
+                            >
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-afkar-deep text-base">تابعنا على فيسبوك</h3>
+                                        <p class="text-afkar-muted text-xs">أفكار للتطوير العقاري</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="external-link" class="w-5 h-5 text-slate-400 group-hover:text-afkar-royal transition-colors"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================
+         FOOTER (خارج عداد الأقسام)
+         ================================================================= -->
+    <footer class="site-footer text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- الشعار والتعريف -->
+                <div class="lg:col-span-2">
+                    <div class="mb-5">
+                        <img 
+                            src="afkar-logo-white.webp" 
+                            alt="شعار أفكار العقارية" 
+                            class="h-14 w-auto object-contain"
+                            loading="lazy"
+                            width="140"
+                            height="56"
+                        >
+                    </div>
+                    <p class="text-sky-100/80 text-sm leading-relaxed max-w-md mb-6">
+                        أفكار للتطوير العقاري شركة متخصصة في بيع الشقق السكنية وقطع الأراضي والمخططات السكنية بالخرطوم، مع توفير خيارات تمليك متنوعة والتواصل المباشر لمساعدتك في اتخاذ قرارك بثقة.
+                    </p>
+                    <a 
+                        href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%84%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%8C%20%D9%88%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%85%D9%84%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-afkar-teal hover:bg-[#06808d] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
+                    >
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>تواصل عبر واتساب</span>
+                    </a>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h3 class="text-white font-bold text-base mb-4">روابط سريعة</h3>
+                    <ul class="space-y-2.5 text-sm text-sky-100/80">
+                        <li><a href="#hero" class="hover:text-afkar-sky transition-colors">الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-afkar-sky transition-colors">من نحن</a></li>
+                        <li><a href="#services" class="hover:text-afkar-sky transition-colors">خدماتنا</a></li>
+                        <li><a href="#why-afkar" class="hover:text-afkar-sky transition-colors">لماذا أفكار؟</a></li>
+                        <li><a href="#investment" class="hover:text-afkar-sky transition-colors">الاستثمار العقاري</a></li>
+                        <li><a href="#contact" class="hover:text-afkar-sky transition-colors">تواصل معنا</a></li>
+                    </ul>
+                </div>
+
+                <!-- التواصل السريع -->
+                <div>
+                    <h3 class="text-white font-bold text-base mb-4">معلومات التواصل</h3>
+                    <ul class="space-y-3 text-sm text-sky-100/80">
+                        <li dir="ltr" class="text-right"><a href="tel:0923739732" class="hover:text-afkar-sky transition-colors">0923739732</a></li>
+                        <li dir="ltr" class="text-right"><a href="tel:0916304412" class="hover:text-afkar-sky transition-colors">0916304412</a></li>
+                        <li dir="ltr" class="text-right"><a href="tel:0916528042" class="hover:text-afkar-sky transition-colors">0916528042</a></li>
+                        <li class="pt-1">
+                            <a href="https://www.facebook.com/share/1FDFtdWZtC/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-afkar-sky hover:text-white transition-colors font-semibold">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                                </svg>
+                                <span>صفحة فيسبوك</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 text-center text-xs sm:text-sm text-sky-100/70">
+                © 2026 أفكار للتطوير العقاري. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم -->
+    <a 
+        href="https://wa.me/249923739732?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%84%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%8C%20%D9%88%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%85%D9%84%D9%8A%D9%83%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="floating-wa fixed bottom-5 left-5 z-40 w-14 h-14 bg-afkar-teal text-white rounded-full flex items-center justify-center"
+        aria-label="تواصل معنا عبر واتساب"
+    >
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- زر العودة للأعلى -->
+    <button 
+        id="backToTopBtn" 
+        type="button" 
+        class="back-to-top fixed bottom-5 right-5 z-40 w-12 h-12 bg-afkar-deep hover:bg-afkar-royal text-white rounded-full shadow-lg flex items-center justify-center transition-colors"
+        aria-label="العودة للأعلى"
+    >
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- =================================================================
+         JAVASCRIPT INTERACTIONS
+         ================================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            initStickyHeader();
+            initMobileDrawer();
+            initInvestmentChoices();
+            initScrollReveal();
+            initBackToTop();
+        });
+
+        /**
+         * 1. Sticky Header on Scroll
+         */
+        function initStickyHeader() {
+            const header = document.getElementById('siteHeader');
+            if (!header) return;
+
+            const handleScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+        }
+
+        /**
+         * 2. Mobile Navigation Drawer
+         */
+        function initMobileDrawer() {
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const closeBtn = document.getElementById('closeDrawerBtn');
+            const drawer = document.getElementById('mobileDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (!menuBtn || !drawer || !overlay) return;
+
+            const openDrawer = () => {
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+                menuBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeDrawer = () => {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            };
+
+            menuBtn.addEventListener('click', openDrawer);
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+            overlay.addEventListener('click', closeDrawer);
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', closeDrawer);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                    closeDrawer();
+                }
+            });
+        }
+
+        /**
+         * 3. Investment Choice Interactive Box -> WhatsApp Link
+         */
+        function initInvestmentChoices() {
+            const buttons = document.querySelectorAll('#investmentChoices .choice-btn');
+            const actionWrapper = document.getElementById('choiceActionWrapper');
+            const whatsappBtn = document.getElementById('choiceWhatsappBtn');
+
+            if (!buttons.length || !actionWrapper || !whatsappBtn) return;
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset all buttons
+                    buttons.forEach(b => {
+                        b.classList.remove('selected');
+                        const indicator = b.querySelector('.indicator');
+                        if (indicator) {
+                            indicator.innerHTML = '';
+                            indicator.classList.remove('border-afkar-royal', 'bg-afkar-royal');
+                            indicator.classList.add('border-slate-300');
+                        }
+                    });
+
+                    // Mark selected
+                    btn.classList.add('selected');
+                    const activeIndicator = btn.querySelector('.indicator');
+                    if (activeIndicator) {
+                        activeIndicator.classList.remove('border-slate-300');
+                        activeIndicator.classList.add('border-afkar-royal', 'bg-afkar-royal');
+                        activeIndicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-white"></span>';
+                    }
+
+                    // Build dynamic WhatsApp URL
+                    const choice = btn.getAttribute('data-choice') || '';
+                    const message = `السلام عليكم، شاركت في السؤال التفاعلي بموقع أفكار للتطوير العقاري، واختياري هو: (${choice}). حابب أتناقش معاكم وأعرف التفاصيل والخيارات المتاحة.`;
+                    whatsappBtn.href = `https://wa.me/249923739732?text=${encodeURIComponent(message)}`;
+
+                    // Show action button
+                    actionWrapper.classList.remove('hidden');
+                });
+            });
+        }
+
+        /**
+         * 4. Scroll Reveal Animations (Intersection Observer)
+         */
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.reveal');
+            if (!elements.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach(el => el.classList.add('visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        /**
+         * 5. Back to Top Button
+         */
+        function initBackToTop() {
+            const btn = document.getElementById('backToTopBtn');
+            if (!btn) return;
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    btn.classList.add('show');
+                } else {
+                    btn.classList.remove('show');
+                }
+            }, { passive: true });
+
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
